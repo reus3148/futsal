@@ -775,6 +775,161 @@
       color: #FFFFFF;
     }
 
+    /* Bulk Roster Sheet */
+    .sheet-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .sheet-header .sheet-title {
+      margin-bottom: 0;
+    }
+
+    .text-btn {
+      border: none;
+      background: transparent;
+      color: var(--blue);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 8px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+
+    .text-btn:active {
+      background: var(--blue-soft);
+    }
+
+    .team-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px;
+      background: var(--surface-muted);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+
+    .team-tab {
+      border: none;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      height: 36px;
+      border-radius: 9px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .team-tab.active {
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
+    .paste-box {
+      display: none;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--surface-muted);
+      padding: 12px;
+      border-radius: 14px;
+      margin-bottom: 14px;
+    }
+
+    .paste-box.open {
+      display: flex;
+    }
+
+    .paste-textarea {
+      width: 100%;
+      min-height: 68px;
+      border: 1.5px solid transparent;
+      background: var(--surface);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--text-primary);
+      resize: none;
+      outline: none;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+
+    .paste-textarea:focus {
+      border-color: var(--blue);
+    }
+
+    .paste-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .paste-hint {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    .btn-sm {
+      height: 34px;
+      padding: 0 14px;
+      border: none;
+      border-radius: 10px;
+      background: var(--text-primary);
+      color: #FFFFFF;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .roster-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .roster-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .roster-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      color: #FFFFFF;
+      flex-shrink: 0;
+    }
+
+    .roster-badge.home {
+      background: var(--blue);
+    }
+
+    .roster-badge.away {
+      background: var(--red);
+    }
+
+    .roster-input {
+      height: 44px;
+      font-size: 15px;
+    }
+
     /* Toast */
     .toast {
       position: fixed;
@@ -825,6 +980,15 @@
       </div>
 
       <div class="top-actions">
+        <button type="button" class="icon-btn" id="openRosterBtn" aria-label="선수 이름 입력">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+            <circle cx="9" cy="7" r="4" />
+            <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+            <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+          </svg>
+          <span>이름</span>
+        </button>
         <button type="button" class="icon-btn" id="openFormationBtn" aria-label="포메이션 및 설정">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
             <rect x="3" y="3" width="7" height="7" rx="1.5" />
@@ -987,6 +1151,35 @@
     </div>
   </section>
 
+  <!-- Bulk Roster Name Bottom Sheet -->
+  <section class="sheet" id="rosterSheet" aria-label="선수 이름 입력">
+    <div class="sheet-handle"></div>
+    <div class="sheet-header">
+      <h2 class="sheet-title">선수 이름 넣기</h2>
+      <button type="button" class="text-btn" id="togglePasteBtn">명단 붙여넣기</button>
+    </div>
+
+    <div class="team-tabs" id="rosterTeamTabs">
+      <button type="button" class="team-tab active" data-team="home">우리팀</button>
+      <button type="button" class="team-tab" data-team="away">상대팀</button>
+    </div>
+
+    <div class="paste-box" id="pasteBox">
+      <textarea id="pasteTextarea" class="paste-textarea" placeholder="예: 민수, 지훈, 철수, 영희, 태현&#10;(띄어쓰기·쉼표·줄바꿈 모두 가능)"></textarea>
+      <div class="paste-footer">
+        <span class="paste-hint">순서대로 칸에 채워져요</span>
+        <button type="button" class="btn-sm" id="applyPasteBtn">채우기</button>
+      </div>
+    </div>
+
+    <div class="roster-list" id="rosterList"></div>
+
+    <div class="sheet-actions">
+      <button type="button" class="btn btn-secondary" id="clearRosterBtn">이름 비우기</button>
+      <button type="button" class="btn btn-primary" id="saveRosterBtn">적용</button>
+    </div>
+  </section>
+
   <!-- Toast -->
   <div class="toast" id="toast"></div>
 
@@ -1134,6 +1327,7 @@
       const clearDrawBtn = document.getElementById('clearDrawBtn');
 
       const openFormationBtn = document.getElementById('openFormationBtn');
+      const openRosterBtn = document.getElementById('openRosterBtn');
       const currentFormationLabel = document.getElementById('currentFormationLabel');
       const exportBtn = document.getElementById('exportBtn');
       const resetPosBtn = document.getElementById('resetPosBtn');
@@ -1152,7 +1346,17 @@
       const roleChips = document.getElementById('roleChips');
       const cancelPlayerBtn = document.getElementById('cancelPlayerBtn');
       const savePlayerBtn = document.getElementById('savePlayerBtn');
+      const rosterSheet = document.getElementById('rosterSheet');
+      const rosterTeamTabs = document.getElementById('rosterTeamTabs');
+      const rosterList = document.getElementById('rosterList');
+      const togglePasteBtn = document.getElementById('togglePasteBtn');
+      const pasteBox = document.getElementById('pasteBox');
+      const pasteTextarea = document.getElementById('pasteTextarea');
+      const applyPasteBtn = document.getElementById('applyPasteBtn');
+      const clearRosterBtn = document.getElementById('clearRosterBtn');
+      const saveRosterBtn = document.getElementById('saveRosterBtn');
       const toastEl = document.getElementById('toast');
+      let rosterTeam = 'home';
 
       // Helpers
       function showToast(msg) {
@@ -1582,8 +1786,128 @@
         sheetBackdrop.classList.remove('open');
         formationSheet.classList.remove('open');
         playerSheet.classList.remove('open');
+        rosterSheet.classList.remove('open');
+        pasteBox.classList.remove('open');
         editingPlayerId = null;
       }
+
+      // Bulk Roster Sheet
+      function renderRosterList() {
+        rosterTeamTabs.querySelectorAll('.team-tab').forEach(tab => {
+          tab.classList.toggle('active', tab.dataset.team === rosterTeam);
+        });
+
+        const teamPlayers = state.players.filter(p => p.team === rosterTeam);
+        rosterList.innerHTML = '';
+
+        teamPlayers.forEach((player, idx) => {
+          const row = document.createElement('div');
+          row.className = 'roster-item';
+
+          const badge = document.createElement('div');
+          badge.className = `roster-badge ${player.team}`;
+          badge.textContent = player.role;
+
+          const input = document.createElement('input');
+          input.type = 'text';
+          input.className = 'text-input roster-input';
+          input.dataset.playerId = player.id;
+          input.value = player.name || '';
+          input.placeholder = `${player.role} 이름 입력`;
+          input.maxLength = 8;
+          input.autocomplete = 'off';
+          input.enterKeyHint = idx === teamPlayers.length - 1 ? 'done' : 'next';
+
+          input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              const inputs = Array.from(rosterList.querySelectorAll('input'));
+              if (idx < inputs.length - 1) {
+                inputs[idx + 1].focus();
+              } else {
+                applyRosterInputs();
+                closeAllSheets();
+                showToast('선수 이름을 저장했어요');
+              }
+            }
+          });
+
+          row.appendChild(badge);
+          row.appendChild(input);
+          rosterList.appendChild(row);
+        });
+      }
+
+      function applyRosterInputs() {
+        const inputs = rosterList.querySelectorAll('input[data-player-id]');
+        inputs.forEach(input => {
+          const player = state.players.find(p => p.id === input.dataset.playerId);
+          if (player) {
+            player.name = input.value.trim();
+          }
+        });
+        renderTokens();
+        saveState();
+      }
+
+      openRosterBtn.addEventListener('click', () => {
+        rosterTeam = 'home';
+        pasteBox.classList.remove('open');
+        pasteTextarea.value = '';
+        renderRosterList();
+        sheetBackdrop.classList.add('open');
+        rosterSheet.classList.add('open');
+      });
+
+      rosterTeamTabs.addEventListener('click', (e) => {
+        const tab = e.target.closest('.team-tab[data-team]');
+        if (!tab || tab.dataset.team === rosterTeam) return;
+        applyRosterInputs();
+        rosterTeam = tab.dataset.team;
+        renderRosterList();
+      });
+
+      togglePasteBtn.addEventListener('click', () => {
+        const isOpen = pasteBox.classList.toggle('open');
+        if (isOpen) {
+          pasteTextarea.focus();
+        }
+      });
+
+      applyPasteBtn.addEventListener('click', () => {
+        const raw = pasteTextarea.value.trim();
+        if (!raw) return;
+        const names = raw
+          .split(/[\n,\/]+/)
+          .flatMap(line => line.replace(/^\s*\d+[\.\)\-]\s*/, '').trim().split(/\s+/))
+          .map(s => s.trim())
+          .filter(Boolean);
+
+        const inputs = Array.from(rosterList.querySelectorAll('input[data-player-id]'));
+        inputs.forEach((input, idx) => {
+          if (names[idx]) {
+            input.value = names[idx].slice(0, 8);
+          }
+        });
+        applyRosterInputs();
+        pasteBox.classList.remove('open');
+        pasteTextarea.value = '';
+        showToast(`${Math.min(names.length, inputs.length)}명 이름을 채웠어요`);
+      });
+
+      clearRosterBtn.addEventListener('click', () => {
+        rosterList.querySelectorAll('input').forEach(input => {
+          input.value = '';
+        });
+        applyRosterInputs();
+        showToast('이름을 비웠어요');
+      });
+
+      saveRosterBtn.addEventListener('click', () => {
+        applyRosterInputs();
+        closeAllSheets();
+        showToast('선수 이름을 저장했어요');
+      });
 
       sheetBackdrop.addEventListener('click', closeAllSheets);
 
