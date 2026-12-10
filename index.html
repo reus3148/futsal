@@ -352,228 +352,57 @@
       height: 20px;
     }
 
-    /* ── Bottom Dock (Drop-up Tool + Contextual Controls) ── */
-    .dock {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      height: 52px;
-      flex-shrink: 0;
-    }
-
-    .tool-dropdown {
-      position: relative;
-      flex-shrink: 0;
-    }
-
-    .tool-trigger {
-      height: 48px;
-      padding: 0 13px 0 14px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--text-primary);
-      color: #FFFFFF;
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      cursor: pointer;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.14s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .tool-trigger:active {
-      transform: scale(0.96);
-    }
-
-    .tool-trigger svg.tool-icon {
-      width: 16px;
-      height: 16px;
-      stroke-width: 2.2;
-      flex-shrink: 0;
-    }
-
-    .tool-trigger svg.chevron {
-      width: 14px;
-      height: 14px;
-      stroke-width: 2.4;
-      opacity: 0.72;
-      transition: transform 0.22s var(--ease-spring);
-    }
-
-    .tool-dropdown.open .tool-trigger svg.chevron {
-      transform: rotate(180deg);
-    }
-
-    .tool-menu {
-      position: absolute;
-      left: 0;
-      bottom: calc(100% + 10px);
-      min-width: 148px;
-      background: rgba(255, 255, 255, 0.96);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border-radius: 18px;
-      padding: 6px;
-      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 0, 0, 0.05);
-      z-index: 60;
+    /* ── Bottom 2-Row Dock (Sub-bar + Primary Mode Bar) ── */
+    .dock-stack {
       display: flex;
       flex-direction: column;
-      gap: 2px;
-      opacity: 0;
-      transform: translateY(8px) scale(0.96);
-      transform-origin: bottom left;
-      pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.24s var(--ease-spring);
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    .tool-dropdown.open .tool-menu {
-      opacity: 1;
-      transform: translateY(0) scale(1);
-      pointer-events: auto;
-    }
-
-    .tool-option {
-      width: 100%;
-      height: 42px;
+    .sub-bar {
+      height: 40px;
+      background: var(--surface);
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
       padding: 0 12px;
-      border: none;
-      border-radius: 12px;
-      background: transparent;
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease;
-    }
-
-    .tool-option:active {
-      background: var(--surface-muted);
-    }
-
-    .tool-option-left {
-      display: inline-flex;
-      align-items: center;
       gap: 8px;
     }
 
-    .tool-option svg {
-      width: 16px;
-      height: 16px;
-      stroke-width: 2.1;
-    }
-
-    .tool-option .check {
-      opacity: 0;
-      color: var(--blue);
-    }
-
-    .tool-option.active {
-      background: var(--blue-soft);
-      color: var(--blue);
-    }
-
-    .tool-option.active .check {
-      opacity: 1;
-    }
-
-    /* Dock Right Contextual Area */
-    .dock-context {
-      flex: 1;
-      min-width: 0;
-      height: 48px;
-      display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-
-    .move-controls {
+    .sub-panel {
       width: 100%;
       display: flex;
-      align-items: center;
-      justify-content: flex-end;
-      gap: 6px;
-    }
-
-    .move-controls.hidden {
-      display: none;
-    }
-
-    .dock-pill-btn {
-      height: 48px;
-      padding: 0 15px;
-      border: none;
-      border-radius: var(--radius-pill);
-      background: var(--surface);
-      color: var(--text-primary);
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 600;
-      box-shadow: var(--shadow-sm);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      cursor: pointer;
-      transition: transform 0.14s ease, background 0.15s ease;
-      white-space: nowrap;
-    }
-
-    .dock-pill-btn:active {
-      transform: scale(0.95);
-      background: #EAECEF;
-    }
-
-    .dock-pill-btn svg {
-      width: 16px;
-      height: 16px;
-      stroke-width: 2.1;
-    }
-
-    .dock-pill-btn.subtle {
-      color: var(--text-secondary);
-    }
-
-    .dock-pill-btn.hidden {
-      display: none;
-    }
-
-    .draw-controls {
-      width: 100%;
-      height: 48px;
-      display: none;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
-      padding: 0 10px;
-      background: var(--surface);
-      border-radius: var(--radius-pill);
-      box-shadow: var(--shadow-sm);
+      gap: 6px;
     }
 
-    .draw-controls.visible {
-      display: flex;
+    .sub-panel.hidden {
+      display: none;
+    }
+
+    .sub-hint {
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-secondary);
+      padding-left: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .draw-group {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
+      gap: 7px;
     }
 
     .color-dot {
-      width: 20px;
-      height: 20px;
+      width: 21px;
+      height: 21px;
       border-radius: 50%;
       border: 1.5px solid transparent;
       cursor: pointer;
@@ -588,16 +417,16 @@
 
     .draw-divider {
       width: 1px;
-      height: 18px;
+      height: 16px;
       background: rgba(0, 0, 0, 0.08);
       flex-shrink: 0;
     }
 
     .mini-chip {
-      height: 32px;
+      height: 28px;
       border: none;
-      background: var(--surface-muted);
-      color: var(--text-primary);
+      background: transparent;
+      color: var(--text-secondary);
       font-family: inherit;
       font-size: 12px;
       font-weight: 600;
@@ -617,35 +446,104 @@
       color: #FFFFFF;
     }
 
+    .mini-chip.subtle {
+      background: var(--surface-muted);
+      color: var(--text-secondary);
+    }
+
+    .mini-chip.hidden {
+      display: none;
+    }
+
     .mini-chip:active {
       transform: scale(0.94);
     }
 
-    .mini-icon-btn {
-      width: 32px;
-      height: 32px;
+    .dock {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      height: 48px;
+      flex-shrink: 0;
+    }
+
+    .mode-bar {
+      flex: 1;
+      display: flex;
+      background: var(--surface);
+      padding: 4px;
+      border-radius: var(--radius-pill);
+      box-shadow: var(--shadow-sm);
+      position: relative;
+    }
+
+    .mode-bar button {
+      flex: 1;
+      position: relative;
+      z-index: 1;
+      height: 40px;
       border: none;
-      border-radius: 50%;
       background: transparent;
       color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border-radius: var(--radius-pill);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: color 0.2s ease;
+    }
+
+    .mode-bar button.active {
+      color: #FFFFFF;
+    }
+
+    .mode-bar button svg {
+      width: 15px;
+      height: 15px;
+      stroke-width: 2.2;
+    }
+
+    .mode-bar .thumb {
+      position: absolute;
+      top: 4px;
+      bottom: 4px;
+      left: 4px;
+      background: var(--text-primary);
+      border-radius: var(--radius-pill);
+      transition: transform 0.28s var(--ease-spring), width 0.28s var(--ease-spring);
+      pointer-events: none;
+    }
+
+    .dock-btn {
+      width: 48px;
+      height: 48px;
+      border: none;
+      border-radius: 50%;
+      background: var(--surface);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-sm);
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.14s ease, color 0.14s ease, transform 0.12s ease;
       flex-shrink: 0;
+      transition: transform 0.14s ease, background 0.15s ease;
     }
 
-    .mini-icon-btn:active {
-      background: var(--surface-muted);
-      color: var(--text-primary);
-      transform: scale(0.92);
+    .dock-btn:active {
+      transform: scale(0.93);
+      background: #EAECEF;
     }
 
-    .mini-icon-btn svg {
-      width: 17px;
-      height: 17px;
-      stroke-width: 2.1;
+    .dock-btn svg {
+      width: 19px;
+      height: 19px;
+      stroke-width: 2;
     }
 
     /* ── Bottom Sheet (Toss / Apple Style) ── */
@@ -1186,91 +1084,66 @@
       </div>
     </main>
 
-    <!-- Bottom Thumb Dock -->
-    <nav class="dock" aria-label="도구">
-      <!-- Tool Drop-up Selector -->
-      <div class="tool-dropdown" id="toolDropdown">
-        <button type="button" class="tool-trigger" id="toolTriggerBtn" aria-haspopup="listbox" aria-expanded="false">
-          <span id="toolTriggerIcon" style="display:inline-flex;"></span>
-          <span id="toolTriggerLabel">이동</span>
-          <svg class="chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-            <path d="m18 15-6-6-6 6" />
-          </svg>
-        </button>
-
-        <div class="tool-menu" id="toolMenu" role="listbox" aria-label="도구 선택">
-          <button type="button" class="tool-option active" data-mode="move" role="option" aria-selected="true">
-            <span class="tool-option-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 9l-3 3 3 3" /><path d="M9 5l3-3 3 3" /><path d="M15 19l-3 3-3-3" /><path d="M19 9l3 3-3 3" /><path d="M2 12h20" /><path d="M12 2v20" />
-              </svg>
-              이동
-            </span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </button>
-          <button type="button" class="tool-option" data-mode="arrow" role="option" aria-selected="false">
-            <span class="tool-option-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M5 19L19 5" /><path d="M9 5h10v10" />
-              </svg>
-              화살표
-            </span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </button>
-          <button type="button" class="tool-option" data-mode="pen" role="option" aria-selected="false">
-            <span class="tool-option-left">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
-              </svg>
-              펜
-            </span>
-            <svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5" /></svg>
-          </button>
-        </div>
-      </div>
-
-      <!-- Contextual Controls beside the Drop-up -->
-      <div class="dock-context">
-        <!-- Move Mode Actions -->
-        <div class="move-controls" id="moveControls">
-          <button type="button" class="dock-pill-btn subtle hidden" id="quickClearDrawBtn">선 지움</button>
-          <button type="button" class="dock-pill-btn" id="resetPosBtn" aria-label="포지션 초기화">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
-              <path d="M3 3v5h5" />
-            </svg>
-            초기화
-          </button>
+    <!-- Bottom 2-Row Thumb Dock -->
+    <div class="dock-stack">
+      <!-- Row 1: Contextual Sub-bar (never covers pitch) -->
+      <div class="sub-bar" aria-label="세부 옵션">
+        <div class="sub-panel" id="moveSubPanel">
+          <span class="sub-hint">드래그로 이동 · 선수 탭으로 편집</span>
+          <button type="button" class="mini-chip subtle hidden" id="quickClearDrawBtn">선 지움</button>
         </div>
 
-        <!-- Arrow / Pen Controls -->
-        <div class="draw-controls" id="drawControls">
+        <div class="sub-panel hidden" id="drawSubPanel">
           <div class="draw-group">
             <button type="button" class="color-dot active" data-color="#FFFFFF" style="background:#FFFFFF; border-color: rgba(0,0,0,0.16);" aria-label="흰색"></button>
             <button type="button" class="color-dot" data-color="#FFE066" style="background:#FFE066;" aria-label="노란색"></button>
             <button type="button" class="color-dot" data-color="#74C0FC" style="background:#74C0FC;" aria-label="파란색"></button>
           </div>
           <div class="draw-divider" id="lineStyleDivider"></div>
-          <button type="button" class="mini-chip" id="lineStyleBtn" aria-label="선 스타일 전환">실선</button>
+          <div class="draw-group" id="lineStyleGroup" style="gap:2px;">
+            <button type="button" class="mini-chip active" id="solidBtn">실선</button>
+            <button type="button" class="mini-chip" id="dashedBtn">점선</button>
+          </div>
           <div class="draw-divider"></div>
           <div class="draw-group" style="gap:2px;">
-            <button type="button" class="mini-icon-btn" id="undoBtn" aria-label="실행 취소" title="실행 취소">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M9 14 4 9l5-5" />
-                <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
-              </svg>
-            </button>
-            <button type="button" class="mini-icon-btn" id="clearDrawBtn" aria-label="선 모두 지우기" title="선 모두 지우기">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 6h18" />
-                <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
-                <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
-              </svg>
-            </button>
+            <button type="button" class="mini-chip" id="undoBtn">취소</button>
+            <button type="button" class="mini-chip" id="clearDrawBtn">지움</button>
           </div>
         </div>
       </div>
-    </nav>
+
+      <!-- Row 2: One-Tap Mode Bar -->
+      <nav class="dock" aria-label="도구">
+        <div class="mode-bar" id="modeBar">
+          <div class="thumb" id="modeThumb"></div>
+          <button type="button" data-mode="move" class="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 9l-3 3 3 3" /><path d="M9 5l3-3 3 3" /><path d="M15 19l-3 3-3-3" /><path d="M19 9l3 3-3 3" /><path d="M2 12h20" /><path d="M12 2v20" />
+            </svg>
+            이동
+          </button>
+          <button type="button" data-mode="arrow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M5 19L19 5" /><path d="M9 5h10v10" />
+            </svg>
+            화살표
+          </button>
+          <button type="button" data-mode="pen">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" />
+            </svg>
+            펜
+          </button>
+        </div>
+
+        <button type="button" class="dock-btn" id="resetPosBtn" aria-label="포지션 초기화" title="포지션 초기화">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+            <path d="M3 3v5h5" />
+          </svg>
+        </button>
+      </nav>
+    </div>
   </div>
 
   <!-- Sheet Backdrop -->
@@ -1484,18 +1357,16 @@
 
       const matchToggle = document.getElementById('matchToggle');
       const matchThumb = document.getElementById('matchThumb');
+      const modeBar = document.getElementById('modeBar');
+      const modeThumb = document.getElementById('modeThumb');
 
-      const toolDropdown = document.getElementById('toolDropdown');
-      const toolTriggerBtn = document.getElementById('toolTriggerBtn');
-      const toolTriggerIcon = document.getElementById('toolTriggerIcon');
-      const toolTriggerLabel = document.getElementById('toolTriggerLabel');
-      const toolMenu = document.getElementById('toolMenu');
-
-      const moveControls = document.getElementById('moveControls');
+      const moveSubPanel = document.getElementById('moveSubPanel');
+      const drawSubPanel = document.getElementById('drawSubPanel');
       const quickClearDrawBtn = document.getElementById('quickClearDrawBtn');
-      const drawControls = document.getElementById('drawControls');
       const lineStyleDivider = document.getElementById('lineStyleDivider');
-      const lineStyleBtn = document.getElementById('lineStyleBtn');
+      const lineStyleGroup = document.getElementById('lineStyleGroup');
+      const solidBtn = document.getElementById('solidBtn');
+      const dashedBtn = document.getElementById('dashedBtn');
       const undoBtn = document.getElementById('undoBtn');
       const clearDrawBtn = document.getElementById('clearDrawBtn');
 
@@ -1856,86 +1727,54 @@
       canvas.addEventListener('pointerup', endDraw);
       canvas.addEventListener('pointercancel', endDraw);
 
-      // Mode Switching & Drop-up
-      const TOOL_META = {
-        move: {
-          label: '이동',
-          icon: '<svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l-3 3 3 3" /><path d="M9 5l3-3 3 3" /><path d="M15 19l-3 3-3-3" /><path d="M19 9l3 3-3 3" /><path d="M2 12h20" /><path d="M12 2v20" /></svg>'
-        },
-        arrow: {
-          label: '화살표',
-          icon: '<svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19L19 5" /><path d="M9 5h10v10" /></svg>'
-        },
-        pen: {
-          label: '펜',
-          icon: '<svg class="tool-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9" /><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z" /></svg>'
-        }
-      };
-
+      // Mode Switching (One-Tap Bar + Sub-bar)
       function updateQuickClearVisibility() {
         quickClearDrawBtn.classList.toggle('hidden', state.drawings.length === 0);
       }
 
-      function closeToolMenu() {
-        toolDropdown.classList.remove('open');
-        toolTriggerBtn.setAttribute('aria-expanded', 'false');
-      }
-
       function setMode(mode) {
         state.mode = mode;
-        const meta = TOOL_META[mode] || TOOL_META.move;
-        toolTriggerIcon.innerHTML = meta.icon;
-        toolTriggerLabel.textContent = meta.label;
-
-        toolMenu.querySelectorAll('.tool-option').forEach(opt => {
-          const isActive = opt.dataset.mode === mode;
-          opt.classList.toggle('active', isActive);
-          opt.setAttribute('aria-selected', String(isActive));
+        modeBar.querySelectorAll('button').forEach(btn => {
+          btn.classList.toggle('active', btn.dataset.mode === mode);
         });
+        positionThumb(modeBar, modeThumb);
 
         const isDraw = mode !== 'move';
         pitchEl.classList.toggle('drawing-mode', isDraw);
-        moveControls.classList.toggle('hidden', isDraw);
-        drawControls.classList.toggle('visible', isDraw);
+        moveSubPanel.classList.toggle('hidden', isDraw);
+        drawSubPanel.classList.toggle('hidden', !isDraw);
 
         const showLineStyle = mode === 'arrow';
         lineStyleDivider.style.display = showLineStyle ? '' : 'none';
-        lineStyleBtn.style.display = showLineStyle ? '' : 'none';
+        lineStyleGroup.style.display = showLineStyle ? '' : 'none';
         updateQuickClearVisibility();
-        closeToolMenu();
       }
 
-      toolTriggerBtn.addEventListener('click', (e) => {
-        e.stopPropagation();
-        const isOpen = toolDropdown.classList.toggle('open');
-        toolTriggerBtn.setAttribute('aria-expanded', String(isOpen));
-      });
-
-      toolMenu.addEventListener('click', (e) => {
-        const opt = e.target.closest('.tool-option[data-mode]');
-        if (!opt) return;
-        setMode(opt.dataset.mode);
-      });
-
-      document.addEventListener('pointerdown', (e) => {
-        if (!toolDropdown.contains(e.target)) {
-          closeToolMenu();
-        }
+      modeBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('button[data-mode]');
+        if (!btn) return;
+        setMode(btn.dataset.mode);
       });
 
       // Drawing Controls
-      drawControls.querySelectorAll('.color-dot').forEach(dot => {
+      drawSubPanel.querySelectorAll('.color-dot').forEach(dot => {
         dot.addEventListener('click', () => {
           state.drawColor = dot.dataset.color;
-          drawControls.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
+          drawSubPanel.querySelectorAll('.color-dot').forEach(d => d.classList.remove('active'));
           dot.classList.add('active');
         });
       });
 
-      lineStyleBtn.addEventListener('click', () => {
-        state.dashed = !state.dashed;
-        lineStyleBtn.textContent = state.dashed ? '점선' : '실선';
-        lineStyleBtn.classList.toggle('active', state.dashed);
+      solidBtn.addEventListener('click', () => {
+        state.dashed = false;
+        solidBtn.classList.add('active');
+        dashedBtn.classList.remove('active');
+      });
+
+      dashedBtn.addEventListener('click', () => {
+        state.dashed = true;
+        dashedBtn.classList.add('active');
+        solidBtn.classList.remove('active');
       });
 
       undoBtn.addEventListener('click', () => {
@@ -2398,10 +2237,12 @@
         setMode('move');
         requestAnimationFrame(() => {
           positionThumb(matchToggle, matchThumb);
+          positionThumb(modeBar, modeThumb);
         });
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(() => {
             positionThumb(matchToggle, matchThumb);
+            positionThumb(modeBar, modeThumb);
           });
         }
       }
@@ -2409,6 +2250,7 @@
       window.addEventListener('resize', () => {
         resizeCanvas();
         positionThumb(matchToggle, matchThumb);
+        positionThumb(modeBar, modeThumb);
       });
 
       init();
